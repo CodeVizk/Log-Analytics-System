@@ -1,5 +1,8 @@
 import sqlite3
 import pandas as pd
+import matplotlib
+
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 conn = sqlite3.connect("database/logs.db")
@@ -21,9 +24,12 @@ df.plot(
 )
 
 plt.title("Log Level Distribution")
+plt.tight_layout()
 
 plt.savefig("charts/log_levels.png")
 
-plt.show()
+plt.close()
 
 conn.close()
+
+print("Chart saved to charts/log_levels.png")
